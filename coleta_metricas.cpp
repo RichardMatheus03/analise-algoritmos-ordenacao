@@ -64,11 +64,5 @@ int main() {
     medir_tempo_execucao(quick_sort_wrapper, vector<int>(arr_quase_ordenado), "array quase ordenado");
     medir_tempo_execucao(quick_sort_wrapper, vector<int>(arr_inversamente_ordenado), "array inversamente ordenado");
 
-    cout << "\nImprimindo dados de entrada." << endl;
-    for (const auto& val : arr_inversamente_ordenado) {
-        cout << val << " ";
-    }
-    cout << endl;
-
     return 0;
 }  
