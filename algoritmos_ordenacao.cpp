@@ -3,7 +3,7 @@
 using namespace std;
 
 // Bubble Sort
-void bubble_sort(vector<int>& arr) {
+vector<int> bubble_sort(vector<int> arr) {
     int n = arr.size();
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
@@ -12,10 +12,12 @@ void bubble_sort(vector<int>& arr) {
             }
         }
     }
+
+    return arr;
 }
 
 // Insertion Sort
-void insertion_sort(vector<int>& arr) {
+vector<int> insertion_sort(vector<int> arr) {
     int n = arr.size();
     for (int i = 1; i < n; i++) {
         int chave = arr[i];
@@ -26,10 +28,11 @@ void insertion_sort(vector<int>& arr) {
         }
         arr[j + 1] = chave;
     }
+    return arr;
 }
 
 // Selection Sort
-void selection_sort(vector<int>& arr) {
+vector<int> selection_sort(vector<int> arr) {
     int n = arr.size();
     for (int i = 0; i < n - 1; i++) {
         int min_idx = i;
@@ -40,6 +43,8 @@ void selection_sort(vector<int>& arr) {
         }
         swap(arr[i], arr[min_idx]);
     }
+
+    return arr;
 }
 
 // Função de merge
@@ -75,6 +80,12 @@ void merge_sort(vector<int>& arr, int inicio = -1, int fim = -1) {
     }
 }
 
+// Wrapper para merge_sort para ser usado como ponteiro de função
+vector<int> merge_sort_wrapper(vector<int>& arr) {
+    merge_sort(arr);
+    return arr;
+}
+
 // Quick Sort
 int particionar(vector<int>& arr, int baixo, int alto) {
     int pivo = arr[alto];
@@ -100,4 +111,9 @@ void quick_sort(vector<int>& arr, int baixo = -1, int alto = -1) {
         quick_sort(arr, baixo, pi - 1);
         quick_sort(arr, pi + 1, alto);
     }
+}
+
+vector<int> quick_sort_wrapper(vector<int>& arr) {
+    quick_sort(arr); // chama com valores padrão
+    return arr;
 }
